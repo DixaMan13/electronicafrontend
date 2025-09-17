@@ -1,0 +1,14 @@
+<div *ngIf="notifications.length > 0; else noNotif">
+  <h2>Notifications for {{ userRole }}</h2>
+  <ul class="notification-list">
+    <li *ngFor="let notif of notifications" class="notification-item">
+      <h4>{{ notif.subject }}</h4>
+      <p>{{ notif.message }}</p>
+      <small>Status: {{ notif.isSent ? 'Sent' : 'Not Sent' }}</small>
+    </li>
+  </ul>
+</div>
+
+<ng-template #noNotif>
+  <p>No notifications available.</p>
+</ng-template>

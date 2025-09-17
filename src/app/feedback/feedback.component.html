@@ -1,0 +1,52 @@
+<div class="container">
+  <h2>Course Feedback Form</h2>
+
+  <!-- Feedback Form -->
+  <form (ngSubmit)="submitFeedback()" *ngIf="!submitted">
+    <!-- Loop through each question -->
+    <div *ngFor="let q of questions; let i = index">
+      <p><strong>{{ i + 1 }}. {{ q.questionText }}</strong></p>
+
+      <!-- MCQ Options -->
+      <div *ngFor="let opt of q.options">
+        <label>
+          <input
+            type="radio"
+            [name]="'question' + i"
+            [value]="opt"
+            [(ngModel)]="q.selectedOption"
+            required
+          />
+          {{ opt }}
+        </label>
+      </div>
+
+      <!-- Rating input -->
+      <div class="form-group mt-2">
+        <label>
+          Rating (1-5):
+          <input
+            type="number"
+            min="1"
+            max="5"
+            [(ngModel)]="q.rating"
+            [name]="'rating' + i"
+            [ngModelOptions]="{ standalone: true }"
+          />
+</label>
+
+      </div>
+
+      <hr />
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary">Submit Feedback</button>
+  </form>
+
+  <!-- Thank You Message -->
+  <div *ngIf="submitted" class="mt-4">
+    <h3>Thank you for your feedback!</h3>
+    <p>Your responses have been submitted successfully.</p>
+  </div>
+</div>
