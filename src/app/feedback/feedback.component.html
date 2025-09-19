@@ -1,52 +1,28 @@
-<div class="container">
-  <h2>Course Feedback Form</h2>
+<div class="feedback-container">
+  <h2>Event Feedback</h2>
 
-  <!-- Feedback Form -->
-  <form (ngSubmit)="submitFeedback()" *ngIf="!submitted">
-    <!-- Loop through each question -->
-    <div *ngFor="let q of questions; let i = index">
-      <p><strong>{{ i + 1 }}. {{ q.questionText }}</strong></p>
+  <!-- Event ID input -->
+  <label>Event ID:</label>
+  <input type="number" [(ngModel)]="eventId" name="eventId" required>
 
-      <!-- MCQ Options -->
-      <div *ngFor="let opt of q.options">
-        <label>
-          <input
-            type="radio"
-            [name]="'question' + i"
-            [value]="opt"
-            [(ngModel)]="q.selectedOption"
-            required
-          />
-          {{ opt }}
-        </label>
-      </div>
-
-      <!-- Rating input -->
-      <div class="form-group mt-2">
-        <label>
-          Rating (1-5):
-          <input
-            type="number"
-            min="1"
-            max="5"
-            [(ngModel)]="q.rating"
-            [name]="'rating' + i"
-            [ngModelOptions]="{ standalone: true }"
-          />
-</label>
-
-      </div>
-
-      <hr />
+  <!-- MCQ Questions -->
+  <div *ngFor="let q of questions; let i = index" class="question-block">
+    <p><b>{{ q.text }}</b></p>
+    <div *ngFor="let option of q.options">
+      <input type="radio" [name]="'q' + i" [value]="option" [(ngModel)]="q.selected">
+      {{ option }}
     </div>
-
-    <!-- Submit Button -->
-    <button type="submit" class="btn btn-primary">Submit Feedback</button>
-  </form>
-
-  <!-- Thank You Message -->
-  <div *ngIf="submitted" class="mt-4">
-    <h3>Thank you for your feedback!</h3>
-    <p>Your responses have been submitted successfully.</p>
   </div>
+
+  <!-- Rating -->
+  <p><b>Overall Rating</b></p>
+  <div>
+    <label *ngFor="let r of ratingOptions">
+      <input type="radio" name="rating" [value]="r" [(ngModel)]="rating"> {{ r }}
+    </label>
+  </div>
+
+  <br>
+  <button (click)="submitFeedback()">Submit Feedback</button>
+  <p>{{ message }}</p>
 </div>
